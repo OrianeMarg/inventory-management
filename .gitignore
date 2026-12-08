@@ -53,3 +53,6 @@ logs/
 
 # Environment variables
 .env
+
+# Restock orders written by the app at runtime
+server/data/restock_orders.json
