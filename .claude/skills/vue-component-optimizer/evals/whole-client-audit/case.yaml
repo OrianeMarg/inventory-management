@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: whole-client-audit
+expected_outcome: |
+  Exactly five prioritized findings across client/src, mixing performance and reuse, each with file:line evidence, and respecting project conventions such as stable v-for keys and existing composables.

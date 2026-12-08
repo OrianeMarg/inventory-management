@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: find-modal-duplication
+expected_outcome: |
+  Identifies the shared modal shell, close-button icon and CSS duplicated across the *Modal.vue components, and proposes a base modal component with a concrete props/slots/emits API.

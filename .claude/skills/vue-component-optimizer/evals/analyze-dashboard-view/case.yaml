@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: analyze-dashboard-view
+expected_outcome: |
+  A ranked review of Dashboard.vue grounded in the file's real contents: helper functions called from the template, a proposal to split the 1200+ line view into child components, and line-number evidence. No files are modified.
