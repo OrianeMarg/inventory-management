@@ -80,6 +80,7 @@ export default {
     stockLevels: 'Stock Levels',
     skus: 'SKUs',
     searchPlaceholder: 'Search by item name...',
+    exportCsv: 'Export CSV',
     clearSearch: 'Clear search',
     totalItems: 'Total Items',
     totalValue: 'Total Value',

@@ -80,6 +80,7 @@ export default {
     stockLevels: '在庫レベル',
     skus: 'SKU',
     searchPlaceholder: '品目名で検索...',
+    exportCsv: 'CSVエクスポート',
     clearSearch: '検索をクリア',
     totalItems: '総品目数',
     totalValue: '総価値',

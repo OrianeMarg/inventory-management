@@ -11,6 +11,7 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">{{ t('inventory.stockLevels') }} ({{ filteredItems.length }} {{ t('inventory.skus') }})</h3>
+          <div class="header-actions">
           <div class="search-box">
             <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
@@ -31,6 +32,15 @@
                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
               </svg>
             </button>
+          </div>
+          <button
+            type="button"
+            class="btn-secondary"
+            :disabled="filteredItems.length === 0"
+            @click="exportCsv"
+          >
+            {{ t('inventory.exportCsv') }}
+          </button>
           </div>
         </div>
         <div class="table-container">
@@ -88,6 +98,7 @@ import { ref, onMounted, watch, computed } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import { buildCsv, downloadCsv } from '../utils/csv'
 import InventoryDetailModal from '../components/InventoryDetailModal.vue'
 
 export default {
@@ -201,6 +212,31 @@ export default {
       showItemModal.value = true
     }
 
+    // Export exactly what the table shows: filteredItems already applies the
+    // search query and stock-status sort (warehouse/category filters are applied
+    // server-side when loading). Text cells use the translated display values;
+    // numeric cells are raw numbers (no currency symbol/locale separators) so
+    // they stay usable in spreadsheets.
+    const exportCsv = () => {
+      if (filteredItems.value.length === 0) return
+      const columns = [
+        { header: t('inventory.table.sku'), value: i => i.sku },
+        { header: t('inventory.table.itemName'), value: i => translateProductName(i.name) },
+        { header: t('inventory.table.category'), value: i => translateCategory(i.category) },
+        { header: t('inventory.table.quantityOnHand'), value: i => i.quantity_on_hand },
+        { header: t('inventory.table.reorderPoint'), value: i => i.reorder_point },
+        { header: t('inventory.table.unitCost'), value: i => i.unit_cost.toFixed(2) },
+        { header: t('inventory.table.totalValue'), value: i => (i.quantity_on_hand * i.unit_cost).toFixed(2) },
+        { header: t('inventory.table.location'), value: i => translateWarehouse(i.location) },
+        { header: t('inventory.table.status'), value: i => getStockStatus(i) }
+      ]
+      // Local date (not toISOString, which is UTC and can be off by a day)
+      const d = new Date()
+      const pad = n => String(n).padStart(2, '0')
+      const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+      downloadCsv(`inventory-${stamp}.csv`, buildCsv(filteredItems.value, columns))
+    }
+
     onMounted(loadInventory)
 
     return {
@@ -216,6 +252,7 @@ export default {
       showItemModal,
       selectedItem,
       showItemDetail,
+      exportCsv,
       currencySymbol,
       translateProductName,
       translateWarehouse
@@ -252,6 +289,37 @@ export default {
   font-weight: 600;
   color: #0f172a;
   margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #334155;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+.btn-secondary:disabled {
+  color: #64748b;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .search-box {
