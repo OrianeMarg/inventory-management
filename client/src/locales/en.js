@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -111,6 +112,14 @@ export default {
     avgOrderValue: 'Avg Order Value',
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
+    submittedOrders: 'Submitted Orders',
+    noSubmittedOrders: 'No restock orders have been submitted yet',
+    leadTime: 'Lead Time',
+    leadTimeDays: '{days} days',
+    submittedDate: 'Submitted',
+    expectedDelivery: 'Expected Delivery',
+    restockId: 'Order ID',
+    totalCost: 'Total Cost',
     quantity: 'Qty',
     table: {
       orderNumber: 'Order Number',
@@ -185,6 +194,39 @@ export default {
       change: 'Change',
       trend: 'Trend',
       period: 'Period'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan restock orders from demand forecasts within a budget',
+    budget: 'Budget',
+    budgetSlider: 'Restocking budget',
+    selectedTotal: 'Selected Total',
+    remaining: 'Remaining',
+    maxLeadTime: 'Max Lead Time',
+    resetHint: 'Moving the slider resets manual edits to the recommendation.',
+    recommendedItems: 'Recommended Restock Items',
+    overBudget: 'Selected items exceed the budget. Reduce quantities or raise the budget.',
+    noShortfalls: 'No items need restocking.',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    orderSuccess: 'Restock order {id} submitted.',
+    viewOrders: 'View orders',
+    orderFailed: 'Failed to place restock order',
+    loadFailed: 'Failed to load demand forecasts',
+    days: '{days} days',
+    table: {
+      select: 'Select',
+      sku: 'SKU',
+      itemName: 'Item Name',
+      trend: 'Trend',
+      shortfall: 'Shortfall',
+      unitCost: 'Unit Cost',
+      quantity: 'Quantity',
+      lineCost: 'Line Cost',
+      leadTime: 'Lead Time'
     }
   },
 
@@ -309,6 +351,60 @@ export default {
     english: 'English',
     japanese: 'Japanese',
     selectLanguage: 'Select Language'
+  },
+
+  // Purchase Orders
+  purchaseOrder: {
+    createPO: 'Create PO',
+    viewPO: 'View PO',
+    createTitle: 'Create Purchase Order',
+    viewTitle: 'Purchase Order Details',
+    product: 'Product',
+    shortage: 'Shortage',
+    units: 'units',
+    fields: {
+      poNumber: 'PO Number',
+      supplier: 'Supplier Name',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost (USD)',
+      unitCostView: 'Unit Cost',
+      total: 'Total Cost',
+      expectedDelivery: 'Expected Delivery Date',
+      status: 'Status',
+      createdDate: 'Created',
+      notes: 'Notes'
+    },
+    placeholders: {
+      supplier: 'Enter supplier name',
+      notes: 'Optional notes for this order'
+    },
+    buttons: {
+      create: 'Create Purchase Order',
+      creating: 'Creating...',
+      cancel: 'Cancel',
+      close: 'Close'
+    },
+    statuses: {
+      Pending: 'Pending',
+      Approved: 'Approved',
+      Ordered: 'Ordered',
+      Shipped: 'Shipped',
+      Received: 'Received',
+      Cancelled: 'Cancelled'
+    },
+    validation: {
+      supplierRequired: 'Supplier name is required',
+      quantityInvalid: 'Quantity must be a whole number greater than 0',
+      unitCostInvalid: 'Unit cost must be greater than 0',
+      dateRequired: 'Expected delivery date is required'
+    },
+    errors: {
+      loadFailed: 'Failed to load purchase order',
+      createFailed: 'Failed to create purchase order',
+      notFound: 'No purchase order found for this item'
+    },
+    loading: 'Loading purchase order...',
+    noNotes: 'None'
   },
 
   // Common
